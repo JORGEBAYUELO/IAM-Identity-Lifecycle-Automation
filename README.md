@@ -53,10 +53,10 @@ Graph operations use a delegated connection with `User.Read.All` and `GroupMembe
 
 ```powershell
 Connect-MgGraph `
-    -TenantId 'e4831f1f-a0d7-43cf-b001-5959c71c0351' `
+    -TenantId '<TENANT_ID>' `
     -Scopes 'User.Read.All','GroupMember.ReadWrite.All' `
     -ContextScope Process `
-    -LoginHint 'iam-admin@jorge3designgmail.onmicrosoft.com'
+    -LoginHint '<ADMIN_UPN>'
 ```
 
 The examples below assume the scripts are copied to `C:\IAM-Lab\Scripts` on the appropriate host. They describe the recorded lab run; the named test accounts already exist, so creation examples are not intended to be rerun unchanged.

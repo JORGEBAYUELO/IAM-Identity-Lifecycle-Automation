@@ -21,7 +21,11 @@ param(
 
     [Parameter(Mandatory)]
     [ValidateNotNullOrEmpty()]
-    [string]$Title
+    [string]$Title,
+
+    [Parameter(Mandatory)]
+    [ValidateNotNullOrEmpty()]
+    [string]$UpnSuffix
 )
 
 $ErrorActionPreference = 'Stop'
@@ -29,7 +33,7 @@ Import-Module ActiveDirectory
 
 # Keep new identities within the existing sync scope.
 $ou = 'OU=IAM-Pilot,OU=Finance,OU=User  Accounts,DC=cybersoc,DC=lab'
-$upn = "$SamAccountName@jorge3designgmail.onmicrosoft.com"
+$upn = "$SamAccountName@UpnSuffix"
 $name = "$GivenName $Surname"
 
 # Verify the OU exists before attempting creation.

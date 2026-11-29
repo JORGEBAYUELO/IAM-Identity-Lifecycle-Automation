@@ -98,6 +98,7 @@ C:\IAM-Lab\Scripts\New-IAMLabUser.ps1 `
     -Surname 'Reyes' `
     -Department 'Finance' `
     -Title 'Finance Analyst' `
+    -UpnSuffix '<your-tenant>.onmicrosoft.com' `
     -WhatIf
 ```
 
@@ -128,6 +129,7 @@ Then preview and apply membership using `Add-IAMLabGroupMember.ps1`:
 ```powershell
 C:\IAM-Lab\Scripts\Add-IAMLabGroupMember.ps1 `
     -UserPrincipalName 'daniel.reyes@jorge3designgmail.onmicrosoft.com' `
+    -ExpectedTenantId '<TENANT_ID>' `
     -WhatIf
 ```
 
@@ -168,6 +170,7 @@ For a synchronized, enabled user transferring to IT, run the add script after th
 C:\IAM-Lab\Scripts\Remove-IAMLabGroupMember.ps1 `
     -UserPrincipalName 'daniel.reyes@jorge3designgmail.onmicrosoft.com' `
     -GroupName 'SG-Finance-Users' `
+    -ExpectedTenantId '<TENANT_ID>' `
     -WhatIf
 ```
 
@@ -217,6 +220,7 @@ Remove remaining lab group memberships explicitly. The removal script accepts di
 C:\IAM-Lab\Scripts\Remove-IAMLabGroupMember.ps1 `
     -UserPrincipalName 'emma.collins@jorge3designgmail.onmicrosoft.com' `
     -GroupName 'SG-IT-Users' `
+    -ExpectedTenantId '<TENANT_ID>' `
     -WhatIf
 ```
 

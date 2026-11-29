@@ -9,7 +9,10 @@ param(
 
     [Parameter(Mandatory)]
     [ValidateSet('SG-Finance-Users', 'SG-IT-Users')]
-    [string]$GroupName
+    [string]$GroupName,
+
+    [Parameter(Mandatory)]
+    [guid]$ExpectedTenantId
 )
 
 $ErrorActionPreference = 'Stop'
@@ -18,7 +21,7 @@ $ErrorActionPreference = 'Stop'
 $context = Get-MgContext
 
 if (-not $context -or
-    $context.TenantId -ne 'e4831f1f-a0d7-43cf-b001-5959c71c0351') {
+    $context.TenantId -ne $ExpectedTenantId.ToString('D')) {
     throw 'Connect to the IAM lab tenant with Connect-MgGraph first.'
 }
 
